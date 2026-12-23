@@ -13,14 +13,6 @@ const Hero = () => (
       </h1>
       <p className="tagline">{HERO.tagline}</p>
       <p className="blurb">{rich(HERO.blurb)}</p>
-      <ul className="stats">
-        {HERO.stats.map(({ value, note }) => (
-          <li key={value}>
-            <strong>{value}</strong>
-            <small>{note}</small>
-          </li>
-        ))}
-      </ul>
       <div className="cta">
         <a className="btn btn-main" href="#work">
           See the work

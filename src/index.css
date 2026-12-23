@@ -36,7 +36,7 @@
 
 /* Plex Mono carries the structure - headings, labels, metadata, buttons - and
    Plex Sans carries the prose. */
-h1, h2, h3, .brand, .nav ul a, .eyebrow, .stats strong, .job .when, .tags li,
+h1, h2, h3, .brand, .nav ul a, .eyebrow, .job .when, .tags li,
 .grp dt, .btn, .social a, .proj .why b, .proj .go a { font-family: var(--f-display); }
 body {
   background: var(--primary);
@@ -164,22 +164,6 @@ h1 b { color: var(--violet); font-weight: 600; }
 }
 .blurb { margin: 26px 0 0; max-width: 56ch; color: var(--secondary); }
 .blurb b { color: var(--white-100); font-weight: 600; }
-
-.stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; list-style: none; padding: 0; }
-.stats li {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 12px 18px;
-}
-.stats strong {
-  display: block;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.25;
-  font-variant-numeric: tabular-nums;
-}
-.stats small { color: var(--secondary); font-size: var(--t-small); line-height: 1.45; }
 
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .btn {
