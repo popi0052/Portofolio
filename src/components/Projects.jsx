@@ -7,9 +7,7 @@ const Projects = () => (
     <div className="shell">
       <p className="eyebrow">What I have built</p>
       <h2>Projects.</h2>
-      <p className="intro">
-        Two things I built end to end, each picked for a decision I had to defend.
-      </p>
+      <p className="intro">Three projects, each picked for a decision I had to defend.</p>
 
       <div className="grid">
         {PROJECTS.map(({ name, media, what, decision, tags, links, note }) => (
