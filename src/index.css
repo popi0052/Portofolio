@@ -260,12 +260,48 @@ h2 {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 20px;
-  padding: 24px;
+  overflow: hidden;          /* so the shot's corners follow the card's */
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   transition: border-color .22s, transform .22s;
 }
+.proj-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+
+/* The card opens with a screenshot or a clip. The box is reserved by CSS ratio
+   and by width/height on the element, so nothing shifts while it loads, and the
+   file is only fetched when the card comes near the viewport. */
+.shot-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--card-2);
+  border-bottom: 1px solid var(--line);
+}
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform .45s ease;
+}
+.proj:hover .shot, .proj:focus-within .shot { transform: scale(1.03); }
+.shot-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font: inherit;
+  font-family: var(--f-display);
+  font-size: var(--t-small);
+  color: var(--white-100);
+  background: color-mix(in srgb, var(--primary) 72%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.shot-btn:hover { border-color: var(--violet); }
 .proj:hover, .proj:focus-within { border-color: var(--violet); transform: translateY(-3px); }
 .proj h3 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.35; }
 .proj .what { margin: 12px 0 0; color: var(--secondary); font-size: var(--t-body); }

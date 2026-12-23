@@ -1,3 +1,6 @@
+import orhideeaShot from "../assets/work/orhideea.jpg";
+import stemtoolShot from "../assets/work/stemtool.jpg";
+
 // All the page copy lives here. **bold** and `code` inside a string are rendered
 // by the helper in ../components/rich.jsx, so the data stays plain strings.
 
@@ -63,6 +66,13 @@ export const JOBS = [
 export const PROJECTS = [
   {
     name: "Orhideea",
+    media: {
+      type: "image",
+      src: orhideeaShot,
+      width: 1024,
+      height: 768,
+      alt: "The Orhideea canvas inside a gilt frame, with stems, buds and flowers grown from painted strokes.",
+    },
     what:
       "A generative audio-visual instrument. Painting on the canvas is composing: " +
       "position maps to pitch, and every stroke plays as it is drawn. The canvas is " +
@@ -85,6 +95,13 @@ export const PROJECTS = [
   },
   {
     name: "stemtool",
+    media: {
+      type: "image",
+      src: stemtoolShot,
+      width: 800,
+      height: 557,
+      alt: "Stemtool after reading two tracks: duration, BPM, key and loudness, with vocals, drums, bass and other ready to download.",
+    },
     what:
       "Drop an audio file, get BPM and key straight away, then separate it into " +
       "vocals, drums, bass and other, and download the stems you tick.",

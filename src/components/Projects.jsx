@@ -1,4 +1,5 @@
 import { PROJECTS } from "../constants";
+import Shot from "./Shot";
 import rich from "./rich";
 
 const Projects = () => (
@@ -11,28 +12,31 @@ const Projects = () => (
       </p>
 
       <div className="grid">
-        {PROJECTS.map(({ name, what, decision, tags, links, note }) => (
+        {PROJECTS.map(({ name, media, what, decision, tags, links, note }) => (
           <article className="proj" key={name}>
-            <h3>{name}</h3>
-            <p className="what">{what}</p>
-            <p className="why">
-              <b>The decision</b>
-              {rich(decision)}
-            </p>
-            <ul className="tags">
-              {tags.map(({ label, tone }) => (
-                <li className={tone} key={label}>
-                  {label}
-                </li>
-              ))}
-            </ul>
-            <div className="go">
-              {links.map(({ label, href }) => (
-                <a href={href} key={href} target="_blank" rel="noreferrer">
-                  {label} ↗
-                </a>
-              ))}
-              {note && <span>{note}</span>}
+            <Shot media={media} />
+            <div className="proj-body">
+              <h3>{name}</h3>
+              <p className="what">{what}</p>
+              <p className="why">
+                <b>The decision</b>
+                {rich(decision)}
+              </p>
+              <ul className="tags">
+                {tags.map(({ label, tone }) => (
+                  <li className={tone} key={label}>
+                    {label}
+                  </li>
+                ))}
+              </ul>
+              <div className="go">
+                {links.map(({ label, href }) => (
+                  <a href={href} key={href} target="_blank" rel="noreferrer">
+                    {label} ↗
+                  </a>
+                ))}
+                {note && <span>{note}</span>}
+              </div>
             </div>
           </article>
         ))}
