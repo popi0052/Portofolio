@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import makeStars from "./stars";
 
 const DEEP = 0xaa17df;
 
@@ -45,6 +46,9 @@ const HeroScene = () => {
     mark.add(halo);
     scene.add(mark);
 
+    let raf = 0;
+    const still = () => renderer.render(scene, camera);
+
     let gone = false;
     let logo3d = null;
     new GLTFLoader().load("./public/logoap/logoap7.glb", (gltf) => {
@@ -67,45 +71,39 @@ const HeroScene = () => {
       if (!raf) still();
     });
 
-    // The star field, as points in the same scene.
-    const N = 900;
-    const pos = new Float32Array(N * 3);
-    for (let i = 0; i < N; i++) {
-      // deterministic spherical scatter, so the field is identical on every load
-      const a = i * 2.39996;
-      const r = 7 + (i % 29) * 0.42;
-      pos[i * 3] = Math.cos(a) * r;
-      pos[i * 3 + 1] = Math.sin(i * 1.7) * 7;
-      pos[i * 3 + 2] = Math.sin(a) * r - 10;
-    }
-    const field = new THREE.Points(
-      new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(pos, 3)),
-      new THREE.PointsMaterial({ color: 0xf3f3f3, size: 0.035, transparent: true, opacity: 0.55 })
-    );
+    const field = makeStars();
     scene.add(field);
 
+    const text = document.querySelector(".blurb");
     let w = 0;
     let h = 0;
     const resize = () => {
-      w = window.innerWidth;
-      h = window.innerHeight;
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
       renderer.setSize(w, h, false);
+      field.material.uniforms.pixelRatio.value = renderer.getPixelRatio();
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
 
-      // Park the mark against the right edge without clipping it: work out half the
-      // visible width at z=0 and keep the whole outer radius inside it.
-      const wide = w > 900;
-      const scale = wide ? 0.82 : 0.6;
+      // Park the mark against the right edge, as big as fits beside the paragraph. A
+      // phone has nothing beside it, so there only the top of the ring shows, at the
+      // foot of the screen.
+      const wide = window.innerWidth > 900; // the hero's own breakpoint
+      const halfH = Math.tan(((camera.fov * Math.PI) / 180) / 2) * camera.position.z;
+      const beside = w - (text?.getBoundingClientRect().right ?? 0) - 48;
+      const scale = wide ? Math.min(0.82, (beside * 2 * halfH) / h / 3.9) : 0.6;
       mark.scale.setScalar(scale);
-      const halfW =
-        Math.tan(((camera.fov * Math.PI) / 180) / 2) * camera.position.z * camera.aspect;
-      mark.position.x = wide ? Math.max(0, halfW - (1.95 * scale + 0.12)) : 0;
-      mark.position.y = wide ? 0.3 : -1.35;
+      mark.position.x = wide ? halfH * camera.aspect - (1.95 * scale + 0.12) : 0;
+      mark.position.y = wide ? 0.3 : -3.1;
+      if (!raf) still(); // resizing clears a canvas, and with no loop nothing redraws it
     };
     resize();
     window.addEventListener("resize", resize);
+    // the paragraph changes width when its font arrives
+    document.fonts.ready.then(() => {
+      if (!gone) resize();
+    });
 
     // pointer parallax, desktop only
     let px = 0;
@@ -119,7 +117,6 @@ const HeroScene = () => {
     const fine = window.matchMedia("(pointer: fine)").matches;
     if (fine) window.addEventListener("pointermove", onPointer, { passive: true });
 
-    let raf = 0;
     let t0 = performance.now();
     const frame = (now) => {
       raf = requestAnimationFrame(frame);
@@ -132,10 +129,9 @@ const HeroScene = () => {
       mark.rotation.y = Math.sin(t * 0.25) * 0.55 + px;
       mark.rotation.x = Math.sin(t * 0.21) * 0.16 - py;
       halo.rotation.z = -t * 0.4;
-      field.rotation.y = t * 0.012;
+      field.rotation.y = t * 0.009;
       renderer.render(scene, camera);
     };
-    const still = () => renderer.render(scene, camera);
     const start = () => {
       if (reduce.matches) {
         cancelAnimationFrame(raf);

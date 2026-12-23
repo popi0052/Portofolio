@@ -64,6 +64,10 @@ a { color: inherit; }
 #scene {
   position: fixed;
   inset: 0;
+  /* a canvas ignores inset and shows at its pixel size, which on any screen above
+     100% scaling is bigger than the window */
+  width: 100%;
+  height: 100%;
   z-index: 0;
   pointer-events: none;
   transition: opacity .45s ease;

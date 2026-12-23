@@ -184,6 +184,9 @@ const SkillBalls = () => {
       return holder;
     });
 
+    let raf = 0;
+    const render = () => renderer.render(scene, camera);
+
     const layout = () => {
       const bw = canvas.clientWidth;
       if (!bw) return;
@@ -206,6 +209,7 @@ const SkillBalls = () => {
         h.userData.baseY = worldH / 2 - 0.5 - Math.floor(i / cols);
         h.position.y = h.userData.baseY;
       });
+      if (!raf) render(); // resizing clears a canvas, and with no loop nothing redraws it
     };
     layout();
     window.addEventListener("resize", layout);
@@ -273,10 +277,8 @@ const SkillBalls = () => {
 
     // ---- loop ----
     let onScreen = false;
-    let raf = 0;
     let t0 = performance.now();
     let prev = t0;
-    const render = () => renderer.render(scene, camera);
     const frame = (now) => {
       raf = requestAnimationFrame(frame);
       if (!onScreen) return;
